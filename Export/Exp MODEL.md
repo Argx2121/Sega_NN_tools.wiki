@@ -1,12 +1,10 @@
-# GUIDE FOR EXPORTING MODELS FROM BLENDER TO GNO
+# GUIDE FOR EXPORTING MODELS FROM BLENDER
 
 ## Requirements
 [Blender 4.1.1](https://download.blender.org/release/Blender4.1/)\
-[Sega NN Tools](https://github.com/Argx2121/Sega_NN_tools/releases/latest)\
-[Puyo Tools](https://github.com/nickworonekin/puyotools/releases)
+[Sega NN Tools](https://github.com/Argx2121/Sega_NN_tools/releases/latest)
 
 ## Useful Resources
-[Mini export guide](https://github.com/Argx2121/Sega_NN_tools/blob/master/EXPORTGUIDE.md)\
 [Generic sonic riders guide with infomation on file extracting and packing](https://sewer56.dev/SonicRiders.Index/guides/custom-models.html)
 
 
@@ -15,7 +13,7 @@
 If you are replacing an existing model, you will want the original model for its rig. You can obtain it by:\
 Opening the 3d view side menu by pressing `N` on your keyboard while in 3d view.\
 Selecting the NN Tools tab on the side menu, and under `Import` selecting `Model *.no`\
-Finding the games model and importing it. You will want to ensure you have the `game` the model is from selected, `Simple materials` off, and `Accurate bones` on.\
+Finding the games model and importing it. You will want to ensure you have the `game` the model is from selected, `Simple materials` off.\
 You may need the bones and the materials of the games model, so don't delete the meshes and just keep the rig around.
 
 ### Adjusting the rig
@@ -32,8 +30,15 @@ Feel free to adjust the bones positions, ensuring you move the whole bone, not j
 You can do this in `EDIT MODE` on the rig, just try to make sure you don't move the bones too far.
 
 ### Assigning weights
-Most formats and games are limited to 4 weights per mesh. Do not go above 4 weights on a vertex.\
-Weights are required to make your model not T-pose.
+GNO: up to 255 bones per vertex\
+XNO - riders: up 4 bones per triangle, up to 4 bones per vert, and up to 4 bones per mesh\
+Illegal example:
+vert1: bone1, bone2, v2: bone1, bone3, bone4, v3: bone1, bone2, bone4, bone5, bone6
+This will not work as for this triangle there are 6 different bones assigned to this triangle, and v3 has 5 bones assigned.\
+XNO - sonic 06: up to 4 bones per vert
+
+Model prep will try to split your meshes to these requirements, and will warn you if they can't be met.\
+If Model prep returns an error, the model will not export correctly and may crash your console.
 
 Please follow a YouTube guide on how to weight a 3d model in blender.
 
@@ -41,37 +46,14 @@ Please follow a YouTube guide on how to weight a 3d model in blender.
 Open the Shading tab on the top bar to allow you to look at shaders.\
 Select a mesh of your models. In the area below your model, you will see that meshes material set up.\
 You will have to adjust every material your model uses to use a set up NN can use.\
-There are 2 supported set ups. A simpler, more generic option, and a more complicated format specific set up.\
-At this current time, only GNO supports the more complex set up.\
-The complex set up is preferred as it is more accurate and more capable.\
+If you want to export your model you will have to use a particular node set up.\
 If you want your model to have transparency please use blenders provided blend mode available in the properies tab under materials on the right side of your screen, please don't use hashed.\
 Backface culling is also set there, it defaults to off for blender, but for most use cases you will want it on.
 
-#### Simple materials
-This mode only supports a few textures, and color and transparency.\
-In the material view, select a node and open the side menu with `N`.\
-This menu is what you will use to define what you want to be used in your material.\
-For the nodes that you use, you have to rename the node name in the side menu to be a specific name, the list is below.
-
-
-Image texture nodes:\
-Diffuse texture (texture that puts colour on the mesh): `DiffuseTexture`\
-Reflection texture (texture that makes the mesh look reflective): `ReflectionTexture`\
-Emission texture (texture that allows the mesh to emit light): `EmissionTexture`
-
-RGB node:\
-Diffuse colour (colour that is applied to the mesh): `RGB`
-
-Value node:\
-Alpha (value for transparency): `Value`
-
-This means if you have an image texture node that you want to be the meshes colour, change the nodes name to be `DiffuseTexture`
-
-#### GNO materials
-In the material viewport, in the topbar, select the add menu, and under `NN Setup` select `GNO`.\
+In the material viewport, in the topbar, select the add menu, and under `NN Setup` select your format.\
 Adjust the settings to match what textures you already have or plan to add.\
 After you spawn in the nodes, set the image texture nodes to have your textures. The nodes should be labeled with the texture type.\
-From here on all the node values should be self explanatory.
+From here on all the node values should be self-explanatory.
 
 The specular node is required to render the specular shading, due to limitations. If you don't want to have a specular image take an image slot, simply do not attach an image to it.\
 Please ensure the specular node is connected to init, if you so choose to use specular.
@@ -83,9 +65,9 @@ If you want to achieve the same look at that games model, copy the material node
 
 GNO only supports having 4 textures at most.\
 If the first images mixing mode is subtract, you have a maximum of 3 textures due to limitations.\
-This does not apply if there is a subtract node and it is NOT the first image.
-
-In games, the specular gloss will wrap around due to its implementation. This is not represented in Blender.
+This does not apply if there is a subtract node and it is NOT the first image.\
+XNO also only supports having 4 textures at most.\
+If the specular node does not have an image attached, the multiplier and apply shading values cannot be used.
 
 ##### Custom arrangements
 You can make your own arrangements, and not just use the preset ones assuming you meet the requirements.\
@@ -102,9 +84,8 @@ Mix > Mix > Mix > Mix or Specular > Specular > Specular > Specular or even Subtr
 
 #### Other advanced things:
 Use shading init on the mix nodes is used to add the calculated shading back. It isn't normally necessary to be used.\
-The blending modes and settings should only be used by those who understand them, as there is no representation in blender of what they do.\
-Your usage of user will most likely be to copy an arrangement that an existing model had. If you fail to copy the original models arrangement sufficiently, you may crash your game. Please do not play with this value.\
-Do not turn on override mat flags if you do not know what you are doing. If you turn this on, you need to make sure you know what flags are required for whatever settings you picked that change this value.
+The advanced settings should only be used by those who understand them, as there is no representation in blender of what they do.\
+Your usage of user will most likely be to copy an arrangement that an existing model had. If you fail to copy the original models arrangement sufficiently, you may crash your game. Please do not play with this value.
 
 ### Model Finalisation and Exporting
 Apply any modifiers you may have added (excluding armature) and run the prepare model function.\

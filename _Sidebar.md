@@ -1,7 +1,7 @@
 ## Usage
 Extracting:
-- [GAMECUBE](https://github.com/Argx2121/Sega_NN_tools/wiki/Ext-GAMECUBE)
-- [XBOX 360](https://github.com/Argx2121/Sega_NN_tools/wiki/Ext-XBOX-360)
+- [GAMECUBE](https://github.com/Argx2121/Sega_NN_tools/wiki/EXT-GAMECUBE)
+- [XBOX 360](https://github.com/Argx2121/Sega_NN_tools/wiki/EXT-XBOX-360)
 
 Importing:
 - [MODEL](https://github.com/Argx2121/Sega_NN_tools/wiki/IMP-MODEL)
@@ -10,4 +10,4 @@ Importing:
 - [LIGHT](https://github.com/Argx2121/Sega_NN_tools/wiki/IMP-LIGHT)
 
 Exporting:
-- https://github.com/Argx2121/Sega_NN_tools/wiki/Sonic-Riders-Gamecube
+- [MODEL](https://github.com/Argx2121/Sega_NN_tools/wiki/EXP-MODEL)
