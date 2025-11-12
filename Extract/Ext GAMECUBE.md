@@ -4,7 +4,7 @@
 Your Games RVL file\
 [Dolphin](https://dolphin-emu.org/download/)\
 [PuyoTools](https://github.com/nickworonekin/puyotools/releases)\
-[Blender 4.1.1](https://www.blender.org/download/)\
+[Blender 4.1.1](https://download.blender.org/release/Blender4.1/)\
 [Sega NN Tools](https://github.com/Argx2121/Sega_NN_tools/releases/latest)
 
 

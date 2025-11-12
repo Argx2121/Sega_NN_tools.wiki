@@ -5,7 +5,7 @@ Your Games ISO file\
 [Xbox Image Browser](https://files.insanenutter.com/digiex/Xbox_Image_Browse_v2.9.0.350.zip)\
 [Quick BMS](https://aluigi.altervista.org/papers/quickbms.zip)\
 [xcompress_file.bms](https://aluigi.altervista.org/bms/xcompress_file.bms)\
-[Blender 4.1.1](https://www.blender.org/download/)\
+[Blender 4.1.1](https://download.blender.org/release/Blender4.1/)\
 [Sega NN Tools](https://github.com/Argx2121/Sega_NN_tools/releases/latest)
 
 ## Useful Resources
