@@ -16,6 +16,7 @@ As most games use slightly different variations of the same format, not setting 
 It is important to set the game as different games have different vertex and material set-ups, which may lead to the importer not working.
 
 `Simple materials (for export)` should be on if you intend to export this model out of Blender. If you don't, it is suggested to turn it off as that means the materials will be more accurate.\
+`Hide null bones` should be off if you intend to import animations.\
 The rest of the settings are self-explanatory, however you can hover on a setting to see some information about them.\
 Please note that at this time Models with Pose data stored may have issues with animation importing.
 ### Resolving issues

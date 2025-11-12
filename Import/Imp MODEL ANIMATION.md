@@ -1,4 +1,4 @@
-# GUIDE FOR IMPORTING MODELS
+# GUIDE FOR IMPORTING MODEL ANIMATIONS
 
 ## Requirements
 Your Models Animations\
@@ -16,10 +16,16 @@ Select `Bone Anim .*nm` under `Import` and choose your file to extract, if you a
 Select `Material Anim .*nm` under `Import` and choose your file to extract, if you are importing the models material animations.
 
 ### Settings
-
 When you select a file, the `Format` value will choose the appropriate format. However, you may need to select the game if you're importing morphs, but it's unlikely. \
 For the other animation types, you don't have to select the format.\
 Store with fake user will make sure Blender doesn't delete the animation when you don't have it assigned to any rigs.
+
+### Useful tips
+If you suspect the game stores the same animation 500 times you can use a code to remove duplicates using a hash.\
+On Windows you can use this powershell script:\
+`Get-ChildItem -Path "C:\Pathtofilefolder" -File -Recurse | Group-Object -Property Length | Where-Object {$_.Count -gt 1} | Select-Object -ExpandProperty Group | Get-FileHash | Group-Object -Property Hash | Where-Object {$_.Count -gt 1} | ForEach-Object {$_.Group | Select-Object -Skip 1} | Remove-Item -Force`\
+to remove extra files with the same hash. 
+
 
 ### Resolving issues
 #### I imported an animation but nothing changed
