@@ -1,1 +1,2 @@
-Welcome to the Sega_NN_tools wiki!
+Welcome to the Sega NN tools wiki!
+Please check the Sidebar for usage guides.
