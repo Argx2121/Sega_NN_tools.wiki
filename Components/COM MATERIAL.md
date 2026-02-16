@@ -62,7 +62,9 @@ This node merges the separate color and alpha values and makes the transparent p
 
 INPUTS:
 - Backface Culling - If the backsides of the faces should not be rendered. Changing this value changes blenders material input of the same name
-- Blend Mode - How transparency should be treated. Opaque - solid, Alpha Blend - transparent, Alpha Clip - when the textures alpha is low enough don't render, elsewhere render as opaque. Changing this value changes blenders material input of the same name 
+- Blend Mode - Opaque - solid
+- Blend Mode - Alpha Blend - transparent
+- Blend Mode - Alpha Clip - when the textures alpha is low enough don't render, elsewhere render as opaque. Changing this value changes blenders material input of the same name 
 - Disable Fog - Don't apply fog to this material. Might not be implemented in all games. Not shown in blender
 - Callback - Have a look at this material after it's been initialised. Used when a game needs to use "User" to override material data. Not shown in blender
 - Hide - Render nothing. Implemented in blender, but you need to not be in "Opaque" blending to see it
