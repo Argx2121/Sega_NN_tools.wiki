@@ -11,3 +11,6 @@ Importing:
 
 Exporting:
 - [MODEL](https://github.com/Argx2121/Sega_NN_tools/wiki/EXP-MODEL)
+
+Components:
+- [MATERIAL](https://github.com/Argx2121/Sega_NN_tools/wiki/COM-MATERIAL)

@@ -64,8 +64,6 @@ This was implemented in NN because the stored data cannot express that arrangeme
 If you want to achieve the same look at that games model, copy the material node set up they used and change the textures to your own.
 
 GNO only supports having 4 textures at most.\
-If the first images mixing mode is subtract, you have a maximum of 3 textures due to limitations.\
-This does not apply if there is a subtract node and it is NOT the first image.\
 XNO also only supports having 4 textures at most.\
 If the specular node does not have an image attached, the multiplier and apply shading values cannot be used.
 
