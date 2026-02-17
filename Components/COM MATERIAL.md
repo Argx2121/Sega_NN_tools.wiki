@@ -9,6 +9,8 @@ These functions allowed the data in the model to be fed into a different functio
 For each Material Node, the most common values will be described. Not all Nodes will have every input, as no console supports everything.\
 "Advanced" values won't be explained as they are quite technical and aren't useful to the majority of people.
 
+Materials aren't a 1 to 1 recreation, due to Blender having a more pbr shading setup. It's recommended to view the materials in the "Rendered" Viewport shading, with a light, as Blenders Studio light can be quite excessive.
+
 ## How it works
 The Shader init node calculates the majority of the shading, and initialises the specular. The textures are then mixed with the calculated shading, using the MixRGB node, and the vector data (e.g. uv map) is set with the Vector node. Specular shading is finalised with the Specular node, and finally fed into the Shader node to apply alpha.\
 For each material, a shader init, shader, and specular node are required, unfortunately not all functions of the nodes can be replicated in blender.\
