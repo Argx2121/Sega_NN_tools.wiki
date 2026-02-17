@@ -31,6 +31,7 @@ Please make sure you use the Override Bone mesh visibility toggle on export if y
 - Hide bone - Hide the meshes assigned to this bone
 - Mesh count - Amount of meshes assigned to this bone
 - List of Meshes - The meshes assigned
+  - Mesh - A Mesh loaded in blender
 ### Ik Data
 This data basically isn't used for any games.
 - IK Effector - Bone for the ik to seek

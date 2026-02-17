@@ -13,5 +13,6 @@ Exporting:
 - [MODEL](https://github.com/Argx2121/Sega_NN_tools/wiki/EXP-MODEL)
 
 Components:
+- [MODEL](https://github.com/Argx2121/Sega_NN_tools/wiki/COM-MODEL)
 - [MATERIAL](https://github.com/Argx2121/Sega_NN_tools/wiki/COM-MATERIAL)
 - [BONE](https://github.com/Argx2121/Sega_NN_tools/wiki/COM-BONE)
