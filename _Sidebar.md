@@ -14,3 +14,4 @@ Exporting:
 
 Components:
 - [MATERIAL](https://github.com/Argx2121/Sega_NN_tools/wiki/COM-MATERIAL)
+- [BONE](https://github.com/Argx2121/Sega_NN_tools/wiki/COM-BONE)
