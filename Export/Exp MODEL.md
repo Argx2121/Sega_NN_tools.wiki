@@ -89,7 +89,8 @@ Your usage of user will most likely be to copy an arrangement that an existing m
 Apply any modifiers you may have added (excluding armature) and run the prepare model function.\
 You can do so by:\
 Selecting a mesh on your custom model, opening the NN tab on blenders side menu, and under `Export` selecting `Prepare model`.\
-Ensure you save before you run this, as it is destructive and changes your model, as well as making sure you select the game your model is from.
+Ensure you save before you run this, as it is destructive and changes your model, as well as making sure you select the game your model is from.\
+Your model should be facing the same direction that the model you are overriding is.
 
 After preparing the model, you can export it by selecting a mesh and choosing `Model .*no` underneath the `Prepare model` function.\
 Ensure you select the right format and game, as well any other settings you may want to change.
